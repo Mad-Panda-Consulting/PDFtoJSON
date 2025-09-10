@@ -1,0 +1,155 @@
+openapi: 3.0.0
+info:
+  title: Document Pattern Extraction API
+  version: 1.0.0
+paths:
+  /patterns:
+    get:
+      summary: List all patterns
+      responses:
+        '200':
+          description: A list of patterns.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pattern'
+    post:
+      summary: Create a new pattern
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPattern'
+      responses:
+        '201':
+          description: The created pattern.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pattern'
+  /patterns/{patternId}:
+    get:
+      summary: Get a pattern by ID
+      parameters:
+        - name: patternId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The requested pattern.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pattern'
+    put:
+      summary: Update a pattern
+      parameters:
+        - name: patternId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePattern'
+      responses:
+        '200':
+          description: The updated pattern.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pattern'
+    delete:
+      summary: Delete a pattern
+      parameters:
+        - name: patternId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: The pattern was deleted successfully.
+  /test:
+    post:
+      summary: Test a pattern
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestPayload'
+      responses:
+        '200':
+          description: The result of the test.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestResult'
+components:
+  schemas:
+    Pattern:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        steps:
+          type: object
+        version:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    NewPattern:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        steps:
+          type: object
+    UpdatePattern:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        steps:
+          type: object
+    TestPayload:
+      type: object
+      properties:
+        pattern:
+          type: object
+        text:
+          type: string
+    TestResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        output:
+          type: object
+        error:
+          type: string
